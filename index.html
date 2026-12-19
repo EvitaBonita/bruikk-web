@@ -1,246 +1,35 @@
-<!DOCTYPE html>
-<html lang="cs">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Školení – Bruikk</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
+<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Bruikk | AI školení a konzultace pro firmy i jednotlivce</title>
+<meta name="description" content="Praktické kurzy umělé inteligence, školení pro firemní týmy a konzultace při zavádění AI do firemních procesů.">
+<link rel="stylesheet" href="studio.css"></head>
+<body id="top" data-layout="pasy"><header><div class="wrap row"><a class="brand" href="#top"><svg viewBox="0 0 40 40" fill="currentColor"><path d="M1 22 14 2h9L10 22zm0 16L25 2h10L11 38zm13 0 13-20h10L24 38z"/></svg>bruikk</a>
+<nav id="links"><a href="#sluzby">Školení</a><a href="#konzultace">AI konzultace</a><a href="#reference">Reference</a><a href="#kontakt">Kontakt</a></nav>
+<a class="btn" href="#kontakt">Domluvit konzultaci</a><button aria-controls="links" aria-expanded="false" aria-label="Menu" class="menu">☰</button></div></header>
+<main><div class="hero" id="hero"><div class="wrap stage"><div class="copy"><div class="tag">AI školení a konzultace</div>
+<h1>Učíme vás<br><em>myslet v éře AI.</em></h1>
+<p>Školíme týmy i jednotlivce. Firmám pomáháme najít, otestovat a zavést AI tam, kde jim ušetří nejvíc práce.</p>
+<div class="actions"><a class="btn" href="#sluzby">Vybrat školení</a><a class="btn outline" href="#konzultace">Zavést AI do firmy</a></div></div>
+<canvas aria-hidden="true"></canvas><button id="pause" aria-label="Pozastavit animace" title="Pozastavit animace">Ⅱ</button></div></div>
+<div class="bar"><div class="wrap tools"><small>Pracujeme s nástroji</small>
+<div class="tool"><svg viewBox="-20 -20 40 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path id="loop" d="M-5.3 3.06V-10.2a8.8 8.8 0 0 1 16.4-2.6M-5.3-3.06 5.3-9.18"/><use href="#loop" transform="rotate(60)"/><use href="#loop" transform="rotate(120)"/><use href="#loop" transform="rotate(180)"/><use href="#loop" transform="rotate(240)"/><use href="#loop" transform="rotate(300)"/></svg>ChatGPT</div>
+<div class="tool claude"><svg viewBox="-20 -20 40 40" stroke="currentColor" stroke-width="3.3"><path d="M-18 2 18-2M-17-5 17 5M-13-11 13 11M-8-16 8 16M-1-18 1 18M6-17-6 17M12-13-12 13M16-8-16 8"/></svg>Claude</div>
+<div class="tool gem"><svg viewBox="0 0 40 40" fill="currentColor"><path d="M20 0Q22 18 40 20Q22 22 20 40Q18 22 0 20Q18 18 20 0"/></svg>Gemini</div>
+<div class="tool notebook"><svg viewBox="0 0 40 40" stroke="currentColor" stroke-width="2.7" fill="none"><path d="M3 32a17 17 0 1 1 34 0ZM3 32a14 14 0 0 1 28 0M3 32a11 11 0 0 1 22 0M3 32a8 8 0 0 1 16 0M3 32a5 5 0 0 1 10 0"/></svg>NotebookLM</div></div></div>
 
-    <!-- NAVIGACE -->
-    <nav class="nav" id="nav">
-        <div class="container nav__inner">
-            <a href="#" class="nav__logo">
-                <img src="logo.png" alt="Bruikk">
-            </a>
-            <ul class="nav__links" id="navLinks">
-                <li><a href="#">Co vás naučíme</a></li>
-                <li><a href="pro-firmy.html">Pro firmy</a></li>
-                <li><a href="pro-jednotlivce.html">Pro jednotlivce</a></li>
-                <li><a href="#reference">Reference</a></li>
-                <li><a href="#kontakt" class="btn btn--nav">Domluvit konzultaci</a></li>
-            </ul>
-            <button class="nav__toggle" id="navToggle" aria-label="Otevřít menu" aria-expanded="false">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-        </div>
-    </nav>
-
-    <!-- 1) HERO SEKCE -->
-    <section class="hero" id="hero">
-        <div class="container hero__inner">
-            <div class="hero__content">
-                <h1 class="hero__title reveal">Učíme vás myslet v&nbsp;éře AI.</h1>
-                <p class="hero__subtitle reveal reveal-delay-1">Naučte se AI využívat bezpečně, efektivně a bez zbytečného chaosu. Školíme firmy, týmy i jednotlivce od základů po automatizace.</p>
-                <div class="hero__cta reveal reveal-delay-2">
-                    <a href="#kurzy" class="btn btn--primary">Vybrat školení</a>
-                    <a href="#kontakt" class="btn btn--secondary">Domluvit konzultaci</a>
-                </div>
-            </div>
-            <div class="hero__image reveal reveal-delay-1">
-                <img src="images/1.png" alt="AI školení – žena u notebooku">
-            </div>
-        </div>
-    </section>
-
-    <!-- 2) PRO KOHO JE TO URČENÉ -->
-    <section class="pro-koho" id="pro-koho">
-        <div class="container">
-            <h2 class="section-title reveal">Pro koho jsou naše AI kurzy</h2>
-            <div class="pro-koho__grid">
-
-                <div class="pro-koho__card glass-card reveal reveal-delay-1">
-                    <div class="pro-koho__image">
-                        <img src="images/5.png" alt="Firmy a týmy">
-                    </div>
-                    <div class="pro-koho__body">
-                        <h3>Firmy a týmy</h3>
-                        <p class="pro-koho__text">Nastavte jasná pravidla pro AI, zrychlete práci napříč týmem a vnesete systém do toho, co dnes každý dělá jinak.</p>
-                        <a href="pro-firmy.html" class="btn btn--teal-ghost">Zjistit více →</a>
-                    </div>
-                </div>
-
-                <div class="pro-koho__card glass-card reveal reveal-delay-2">
-                    <div class="pro-koho__image">
-                        <img src="images/6.png" alt="Manažeři a lídři">
-                    </div>
-                    <div class="pro-koho__body">
-                        <h3>Manažeři a lídři</h3>
-                        <p class="pro-koho__text">Získejte přehled o tom, kde AI dává smysl, rozhodujte se rychleji a získejte strategickou výhodu.</p>
-                        <a href="pro-firmy.html" class="btn btn--teal-ghost">Zjistit více →</a>
-                    </div>
-                </div>
-
-                <div class="pro-koho__card glass-card reveal reveal-delay-3">
-                    <div class="pro-koho__image">
-                        <img src="images/7.png" alt="Freelanceři a jednotlivci">
-                    </div>
-                    <div class="pro-koho__body">
-                        <h3>Freelanceři / jednotlivci</h3>
-                        <p class="pro-koho__text">Zrychlete práci, vydělávejte víc za stejný čas a naučte se AI používat tak, aby vám dávala smysl a konzistentní výsledky.</p>
-                        <a href="pro-jednotlivce.html" class="btn btn--teal-ghost">Zjistit více →</a>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- 3) JAKÉ VÝSLEDKY ŠKOLENÍ PŘINESE -->
-    <section class="vysledky" id="vysledky">
-        <div class="container">
-            <h2 class="section-title section-title--light reveal">Jaké výsledky školení přinese</h2>
-            <div class="vysledky__grid">
-
-                <div class="vysledky__item reveal">
-                    <div class="vysledky__icon">
-                        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <circle cx="16" cy="16" r="13" stroke="currentColor" stroke-width="1.8"/>
-                            <path d="M16 9v7l4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                    </div>
-                    <div class="vysledky__text">
-                        <strong>+10 až 20 hodin měsíčně zpět pro váš tým</strong>
-                        <span>Díky automatizaci a chytrému využití AI</span>
-                    </div>
-                </div>
-
-                <div class="vysledky__item reveal reveal-delay-1">
-                    <div class="vysledky__icon">
-                        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <rect x="3" y="3" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.8"/>
-                            <rect x="18" y="3" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.8"/>
-                            <rect x="3" y="18" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.8"/>
-                            <rect x="18" y="18" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.8"/>
-                        </svg>
-                    </div>
-                    <div class="vysledky__text">
-                        <strong>Méně chaosu, více systému</strong>
-                        <span>Jasná pravidla, workflow a sdílené postupy</span>
-                    </div>
-                </div>
-
-                <div class="vysledky__item reveal reveal-delay-2">
-                    <div class="vysledky__icon">
-                        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M16 3L4 8.5v8c0 7 5.25 13.55 12 15 6.75-1.45 12-8 12-15v-8L16 3z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
-                        </svg>
-                    </div>
-                    <div class="vysledky__text">
-                        <strong>Bezpečné používání AI</strong>
-                        <span>GDPR, AI Act a práce s citlivými daty bez rizika</span>
-                    </div>
-                </div>
-
-                <div class="vysledky__item reveal reveal-delay-3">
-                    <div class="vysledky__icon">
-                        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M18 3L4 18h12l-2 11L28 14H16l2-11z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
-                        </svg>
-                    </div>
-                    <div class="vysledky__text">
-                        <strong>Lepší výstupy během kratší doby</strong>
-                        <span>Texty, prezentace, analýzy i rozhodování</span>
-                    </div>
-                </div>
-
-                <div class="vysledky__item reveal reveal-delay-4">
-                    <div class="vysledky__icon">
-                        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <circle cx="16" cy="16" r="13" stroke="currentColor" stroke-width="1.8"/>
-                            <path d="M10 16l4 4 8-8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                    </div>
-                    <div class="vysledky__text">
-                        <strong>AI, která opravdu funguje v praxi</strong>
-                        <span>Ne teorie. Reálné scénáře z vaší práce</span>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- 4) ROZCESTNÍK KURZŮ -->
-    <section class="kurzy" id="kurzy">
-        <div class="container">
-            <h2 class="section-title reveal">Rozcestník kurzů</h2>
-            <div class="kurzy__grid">
-
-                <div class="kurzy__card glass-card reveal reveal-delay-1">
-                    <div class="kurzy__image">
-                        <img src="images/2.png" alt="AI školení pro firmy">
-                    </div>
-                    <div class="kurzy__body">
-                        <h3>AI školení pro firmy</h3>
-                        <p>Pomůžeme vám zavést AI do každodenní práce — od strategie po konkrétní nástroje.</p>
-                        <p class="kurzy__detail">školení pro týmy, manažery, HR, marketing i veřejnou správu</p>
-                        <a href="pro-firmy.html" class="btn btn--primary">Zjistit více</a>
-                    </div>
-                </div>
-
-                <div class="kurzy__card glass-card reveal reveal-delay-2">
-                    <div class="kurzy__image">
-                        <img src="images/3.png" alt="AI kurzy pro jednotlivce">
-                    </div>
-                    <div class="kurzy__body">
-                        <h3>AI kurzy pro jednotlivce</h3>
-                        <p>Naučte se AI používat tak, aby vám šetřila čas i energii.</p>
-                        <p class="kurzy__detail">živé kurzy, online programy i samostudium</p>
-                        <a href="pro-jednotlivce.html" class="btn btn--primary">Zjistit více</a>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- 5) REFERENCE -->
-    <section class="reference" id="reference">
-        <div class="container">
-            <h2 class="section-title reveal">Reference</h2>
-            <div class="reference__grid">
-                <blockquote class="reference__card glass-card reveal reveal-delay-1">
-                    <p>„Zkrátili jsme přípravu reportů o 50 % během 2 týdnů."</p>
-                    <cite>— Marketingový tým</cite>
-                </blockquote>
-                <blockquote class="reference__card glass-card reveal reveal-delay-2">
-                    <p>„AI jsme konečně začali používat systematicky, ne nahodile."</p>
-                    <cite>— Gentec</cite>
-                </blockquote>
-                <blockquote class="reference__card glass-card reveal reveal-delay-3">
-                    <p>„Nejvíc oceňujeme praktičnost — žádná teorie navíc."</p>
-                    <cite>— HR manažerka</cite>
-                </blockquote>
-            </div>
-        </div>
-    </section>
-
-    <!-- 6) KOHO JSME PROŠKOLILI -->
-    <section class="klienti" id="klienti">
-        <div class="container">
-            <h2 class="section-title reveal">Koho jsme proškolili</h2>
-            <div class="klienti__logos">
-                <div class="klienti__logo-slot reveal reveal-delay-1">
-                    <img src="logos/gentec-logo-bez-claimu.png" alt="Gentec">
-                </div>
-                <div class="klienti__logo-slot reveal reveal-delay-2">
-                    <img src="logos/logo wolframium.svg" alt="Wolframium">
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 8) CTA BLOK -->
-    <section class="cta-blok" id="kontakt">
-        <div class="container cta-blok__inner">
-            <h2 class="cta-blok__title reveal">Chcete začít s AI smysluplně?</h2>
-            <p class="cta-blok__subtitle reveal reveal-delay-1">Vyplňte krátký formulář a ozveme se vám.</p>
-
-            <form class="form reveal reveal-delay-2" id="kontaktForm" method="POST" action="https://formspree.io/f/mykbpjnz" novalidate>
+<section id="sluzby" aria-label="Naše služby"><div class="serviceHead wrap" id="kurzy"><h2>Naše <em>služby</em></h2></div>
+<div class="blocks">
+<article><svg viewBox="-150 -100 300 200" aria-hidden="true"></svg><h3>Školení <em>pro firmy</em></h3><p>Váš tým si vyzkouší AI na vlastní práci. Od zápisů z porad po přípravu nabídek.</p><button>Jak školení probíhá</button></article>
+<article><svg viewBox="-150 -100 300 200" aria-hidden="true"></svg><h3>Kurzy <em>pro jednotlivce</em></h3><p>Začněte s AI vlastním tempem. Naučte se přesně zadat úkol a ověřit výsledek.</p><button>Co se naučím</button></article>
+<article><svg viewBox="-150 -100 300 200" aria-hidden="true"></svg><h3>AI <em>konzultace</em></h3><p>Společně vybereme první proces, na kterém ověříme, co vaší firmě AI přinese.</p><button>Co získám z konzultace</button></article>
+</div></section>
+<section id="konzultace" class="wrap"><div class="intro"><div class="tag">AI ve firmě · modelový příklad</div><h2>Deset nabídek.<br><em>Jedno rozhodnutí.</em></h2></div>
+<div class="story"><div class="scene" aria-hidden="true"><div class="pages"></div>
+<div class="sheet"><b>Porovnání nabídek</b><div><span>Dodavatel</span><span>Cena / ks</span><span>Dodání</span></div><div><span>Alfa</span><span>145 Kč</span><span>5 dní</span></div><div><span>Beta</span><span>152 Kč</span><span>2 dny</span></div><div><span>Gama</span><span>139 Kč</span><span>12 dní</span></div></div><strong>Termín do 3 dnů</strong></div>
+<div class="steps"><div><h3>Pondělí ráno, deset PDF v e-mailu.</h3><p>Nákupčí potřebuje vybrat dodavatele do oběda. Jeden uvádí cenu za balení, druhý za kus. Zboží musí dorazit do tří dnů.</p></div>
+<div><h3>AI připraví první srovnání.</h3><p>Při konzultaci s týmem sjednotíme jednotky a určíme, které údaje mají v tabulce být. Na anonymizovaných nabídkách vyzkoušíme, jak AI zvládne dohledat ceny, termíny a odkazy na zdroj.</p></div>
+<div><h3>Nejlevnější nabídka přijde pozdě.</h3><p>Ze tří nabídek v ukázce stíhá termín jen Beta. Nákupčí ověří podmínky v originálu a rozhodne. Společně změříme čas včetně kontrol a podle chybovosti posoudíme, zda postup rozšířit.</p><a class="btn dark" href="#kontakt">Probrat vlastní situaci</a></div></div></div></section>
+<section class="wrap section split" id="reference"><div><div class="tag">Reference</div><h2>Koho jsme <em>školili</em></h2><p>Gentec &nbsp;·&nbsp; Wolframium</p></div><blockquote>„AI jsme konečně začali používat systematicky, ne nahodile.“<cite>Gentec</cite></blockquote></section></main>
+<footer id="kontakt"><div class="wrap"><div class="section split"><div><div class="tag">Kontakt</div><h2>Co chcete s AI <em>zvládnout?</em></h2></div><div><p>Napište nám, jaký úkol řešíte nebo pro kolik lidí hledáte školení. Navrhneme vám další postup.</p><a class="email" href="mailto:info@bruikk.cz">info@bruikk.cz</a></div></div>
+<form class="form" id="kontaktForm" method="POST" action="https://formspree.io/f/mykbpjnz" novalidate>
 
                 <input type="text" name="_gotcha" style="display:none">
 
@@ -278,51 +67,19 @@
                     <span class="form__error" id="zprava-error">Vyplňte prosím zprávu.</span>
                 </div>
 
-                <button type="submit" class="btn btn--primary btn--large">Poptat AI školení</button>
+                <button type="submit" class="btn btn--primary btn--large">Odeslat poptávku</button>
                 <p style="font-size: 0.82rem; font-weight: 200; color: var(--text-muted); line-height: 1.6;">Odesláním formuláře souhlasíte se zpracováním osobních údajů za účelem zpětného kontaktování. Více informací najdete v <a href="gdpr.html" style="color: var(--teal); text-decoration: underline;">zásadách zpracování osobních údajů</a>.</p>
 
-                <div class="form__success" id="formSuccess" hidden>
+                <div class="form__success" role="status" id="formSuccess" hidden>
                     Zpráva byla úspěšně odeslána. Brzy se vám ozveme.
                 </div>
-                <p id="form-status"></p>
+                <p role="alert" id="form-status"></p>
 
             </form>
-        </div>
-    </section>
+<div class="legal"><a href="pro-firmy.html">Pro firmy</a><a href="pro-jednotlivce.html">Pro jednotlivce</a><a href="gdpr.html">Ochrana osobních údajů</a><a href="obchodni-podminky.html">Obchodní podmínky</a></div>
+<div class="base"><a href="#top" class="brand">bruikk</a><span>© 2026 Bruikk s.r.o. &nbsp; IČO 28598059</span><span>Zahradní 2004/46D, 792 01 Bruntál</span></div></div></footer>
+<dialog aria-labelledby="title"><button aria-label="Zavřít" class="close">×</button><h2 id="title"></h2><p></p><ul></ul><a class="btn"></a></dialog>
 
-    <!-- FOOTER -->
-    <footer class="footer">
-        <div class="container footer__inner">
-
-            <div class="footer__col">
-                <img src="logo.png" alt="Bruikk" class="footer__logo">
-                <address>
-                    Bruikk s.r.o.<br>
-                    IČO: 28598059<br>
-                    Zahradní 2004/46D<br>
-                    792 01 Bruntál
-                </address>
-            </div>
-
-            <div class="footer__col">
-                <span class="footer__col-title">Kontakt</span>
-                <a href="mailto:info@bruikk.cz">info@bruikk.cz</a>
-            </div>
-
-            <div class="footer__col">
-                <span class="footer__col-title">Právní informace</span>
-                <a href="gdpr.html">Ochrana osobních údajů</a>
-                <a href="obchodni-podminky.html">Obchodní podmínky</a>
-            </div>
-
-        </div>
-        <div class="footer__bottom">
-            <div class="container">
-                <p>© 2026 Bruikk s.r.o.</p>
-            </div>
-        </div>
-    </footer>
-
-    <script src="script.js"></script>
-</body>
-</html>
+<script src="studio.js"></script>
+<script src="script.js"></script>
+</body></html>
