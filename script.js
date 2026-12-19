@@ -22,14 +22,14 @@ if (revealElements.length) {
 const navToggle = document.getElementById('navToggle');
 const navLinks = document.getElementById('navLinks');
 
-navToggle.addEventListener('click', () => {
+if (navToggle && navLinks) navToggle.addEventListener('click', () => {
     const isOpen = navLinks.classList.toggle('is-open');
     navToggle.classList.toggle('is-active', isOpen);
     navToggle.setAttribute('aria-expanded', isOpen);
 });
 
 // Close mobile nav when a link is clicked
-navLinks.querySelectorAll('a').forEach(link => {
+navLinks?.querySelectorAll('a').forEach(link => {
     link.addEventListener('click', () => {
         navLinks.classList.remove('is-open');
         navToggle.classList.remove('is-active');
@@ -44,6 +44,7 @@ navLinks.querySelectorAll('a').forEach(link => {
 const form = document.getElementById('kontaktForm');
 const formSuccess = document.getElementById('formSuccess');
 
+if (form && formSuccess) {
 function validateEmail(value) {
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
 }
@@ -129,3 +130,4 @@ form.addEventListener('submit', (e) => {
         submitBtn.disabled = false;
     });
 });
+}
