@@ -57,7 +57,7 @@ function setupScrollEntrances(){
         return part.animate([
           {opacity:0,translate:'0 '+offset+'px'},
           {opacity:1,translate:'0 0'}
-        ],{duration:630,delay:delay+index*65,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'});
+        ],{duration:790,delay:delay+index*65,easing:'cubic-bezier(.32,.08,.22,1)',fill:'backwards'});
       });
       active.set(section,animations);
       Promise.allSettled(animations.map(a=>a.finished)).then(()=>active.delete(section));
