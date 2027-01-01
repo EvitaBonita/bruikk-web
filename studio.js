@@ -36,3 +36,39 @@ function update(){const b=$('#pause');b.textContent=paused?'▶':'Ⅱ';b.title=p
 $('#pause').onclick=()=>{paused=!paused;update();if(!paused)requestAnimationFrame(frame)};
 function frame(now){if(paused)return;if(now-last>=42){time+=Math.min(.1,(now-last)/1000);last=now;if(canvas.getBoundingClientRect().bottom>0)draw(time);let rect=$('.blocks').getBoundingClientRect();if(rect.top<innerHeight&&rect.bottom>0)symbols(time)}requestAnimationFrame(frame)}
 draw(0);symbols(0);update();if(!paused)requestAnimationFrame(frame)
+
+// Reveal each section once. Content stays visible without JavaScript.
+function setupScrollEntrances(){
+  if(!('IntersectionObserver' in window) || !Element.prototype.animate) return;
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const active=new Map();
+  const targets=all('.bar .tools, .serviceHead, .blocks article, #konzultace .intro, .scene, .steps > div, footer .split, footer .base');
+  const observer=new IntersectionObserver(entries=>{
+    let order=0;
+    for(const entry of entries){
+      if(!entry.isIntersecting) continue;
+      const section=entry.target;
+      observer.unobserve(section);
+      if(paused || reduced.matches || section.contains(document.activeElement)) continue;
+      const parts=section.matches('article, .split, .tools') ? [...section.children] : [section];
+      const delay=Math.min(order++,3)*95;
+      const animations=parts.map((part,index)=>{
+        const offset=innerWidth<=700 ? 22 : 36;
+        return part.animate([
+          {opacity:0,translate:'0 '+offset+'px'},
+          {opacity:1,translate:'0 0'}
+        ],{duration:630,delay:delay+index*65,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'});
+      });
+      active.set(section,animations);
+      Promise.allSettled(animations.map(a=>a.finished)).then(()=>active.delete(section));
+    }
+  },{rootMargin:'0px 0px -24px 0px'});
+  for(const section of targets) observer.observe(section);
+  function finishAll(){
+    for(const list of active.values()) for(const animation of list) animation.finish();
+  }
+  document.addEventListener('focusin',finishAll);
+  reduced.addEventListener('change',finishAll);
+  $('#pause').addEventListener('click',finishAll);
+}
+setupScrollEntrances();
